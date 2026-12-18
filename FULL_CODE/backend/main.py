@@ -28,6 +28,7 @@ _load_dotenv(Path(__file__).parent / ".env")
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -76,9 +77,14 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],           # demo prototype; tighten for deployment
+    allow_origins=[
+        "http://localhost:5173",        # Vite dev server
+        "http://localhost:3000",        # alternate dev
+        os.environ.get("FRONTEND_URL", "*"),  # production Vercel URL
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=True,
 )
 
 app.include_router(patient_router)
