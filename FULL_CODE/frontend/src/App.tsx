@@ -116,7 +116,7 @@ export default function App() {
 
       {/* Main area */}
       <div className="main-area">
-        <WatermarkBg />
+        <WatermarkBg key={tab} />
 
         {/* Top bar */}
         <motion.div className="top-bar"
