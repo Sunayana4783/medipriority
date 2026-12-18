@@ -1,24 +1,18 @@
 /**
- * WatermarkBg — Neural network watermark with intro animation.
- *
- * Sequence (runs ONCE on mount):
- *   0.0s  — nodes fade in (all at once, staggered slightly)
- *   0.8s  — lines draw themselves one by one using stroke-dashoffset
- *   after  — everything stays still (no looping animation)
- *
- * Uses CSS animations injected via a <style> tag so we can use
- * keyframes without a build-time CSS file edit.
+ * WatermarkBg
+ * - Dots visible immediately on page load
+ * - After 1 second, lines draw one-by-one connecting dot to dot
+ * - Plays once only
  */
 import { useEffect, useRef } from 'react';
 
 const NODES: [number, number, number][] = [
-  // [x%, y%, radius-multiplier]
-  [8,  6,  1.4], [28,  3,  1.0], [50,  8,  1.6], [70,  4,  1.0], [90, 10,  1.3],
-  [5,  28, 1.0], [22, 32,  1.5], [42, 24,  1.0], [62, 29,  1.3], [80, 20,  1.0], [96, 34, 1.2],
-  [12, 50, 1.3], [35, 47,  1.0], [56, 54,  1.5], [76, 48,  1.0], [93, 55,  1.2],
-  [4,  68, 1.0], [20, 72,  1.4], [40, 65,  1.0], [60, 70,  1.3], [78, 66,  1.0], [96, 71, 1.1],
-  [9,  86, 1.2], [30, 88,  1.0], [52, 83,  1.5], [72, 87,  1.0], [91, 84,  1.3],
-  [38, 15, 1.0], [60, 42,  1.2], [18, 42,  1.0], [84, 40,  1.0],
+  [8,6,1.4],[28,3,1.0],[50,8,1.6],[70,4,1.0],[90,10,1.3],
+  [5,28,1.0],[22,32,1.5],[42,24,1.0],[62,29,1.3],[80,20,1.0],[96,34,1.2],
+  [12,50,1.3],[35,47,1.0],[56,54,1.5],[76,48,1.0],[93,55,1.2],
+  [4,68,1.0],[20,72,1.4],[40,65,1.0],[60,70,1.3],[78,66,1.0],[96,71,1.1],
+  [9,86,1.2],[30,88,1.0],[52,83,1.5],[72,87,1.0],[91,84,1.3],
+  [38,15,1.0],[60,42,1.2],[18,42,1.0],[84,40,1.0],
 ];
 
 const EDGES = [
@@ -35,15 +29,8 @@ const EDGES = [
   [7,28],[8,28],[13,28],[14,28],
   [5,29],[6,29],[11,29],[12,29],
   [9,30],[10,30],[14,30],[15,30],
-  [2,8],[8,13],[1,6],[6,12],[12,17],[7,13],[13,18],
+  [2,8],[8,13],[1,6],[6,12],[12,17],[7,13],
 ];
-
-// Euclidean distance between two nodes (in % units)
-function dist(a: number, b: number): number {
-  const [x1, y1] = NODES[a];
-  const [x2, y2] = NODES[b];
-  return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
-}
 
 export default function WatermarkBg() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -52,38 +39,25 @@ export default function WatermarkBg() {
     const svg = svgRef.current;
     if (!svg) return;
 
-    // --- Phase 1: nodes fade in (staggered, 0.3s each, starts at 0s) ---
-    const nodeEls = svg.querySelectorAll<SVGCircleElement>('.wm-node');
-    nodeEls.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transition = `opacity 0.4s ease ${0.05 * i}s`;
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => { el.style.opacity = '1'; });
+    const lines = svg.querySelectorAll<SVGLineElement>('.wm-line');
+
+    // After 1 second, draw lines one-by-one
+    const timer = setTimeout(() => {
+      lines.forEach((line, i) => {
+        const length = line.getTotalLength ? line.getTotalLength() : 50;
+        line.style.strokeDasharray  = `${length}`;
+        line.style.strokeDashoffset = `${length}`;
+        line.style.opacity = '1';
+
+        // Each line starts 60ms after the previous
+        setTimeout(() => {
+          line.style.transition = 'stroke-dashoffset 0.6s cubic-bezier(0.4,0,0.2,1)';
+          line.style.strokeDashoffset = '0';
+        }, i * 60);
       });
-    });
+    }, 1000);
 
-    // --- Phase 2: lines draw one by one after nodes appear ---
-    const lineEls = svg.querySelectorAll<SVGLineElement>('.wm-line');
-    const NODE_FADE_END = 0.6; // seconds — when nodes are mostly visible
-    const LINE_GAP      = 0.045; // seconds between each line start
-
-    lineEls.forEach((el, i) => {
-      // Actual pixel length in SVG viewport coordinates
-      const length = (el.getTotalLength?.() ?? dist(EDGES[i][0], EDGES[i][1]) * 10) + 1;
-
-      el.style.strokeDasharray  = `${length}`;
-      el.style.strokeDashoffset = `${length}`;
-      el.style.opacity = '1';
-      el.style.transition = `stroke-dashoffset 0.55s cubic-bezier(0.4,0,0.2,1) ${NODE_FADE_END + i * LINE_GAP}s`;
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          el.style.strokeDashoffset = '0';
-        });
-      });
-    });
-
-    // No cleanup needed — animation is intentionally one-shot
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -117,7 +91,7 @@ export default function WatermarkBg() {
           </radialGradient>
         </defs>
 
-        {/* Lines — start invisible, draw on mount */}
+        {/* Lines — hidden until 1s delay, then draw one-by-one */}
         {EDGES.map(([a, b], i) => (
           <line
             key={`e${i}`}
@@ -125,26 +99,23 @@ export default function WatermarkBg() {
             x1={`${NODES[a][0]}%`} y1={`${NODES[a][1]}%`}
             x2={`${NODES[b][0]}%`} y2={`${NODES[b][1]}%`}
             stroke="#087E8B"
-            strokeWidth="0.2"
-            strokeOpacity="0.6"
+            strokeWidth="0.22"
+            strokeOpacity="0.65"
             style={{ opacity: 0 }}
           />
         ))}
 
-        {/* Nodes — start invisible, fade in on mount */}
+        {/* Dots — visible immediately from load */}
         {NODES.map(([x, y, m], i) => {
           const r = 0.72 * m;
           return (
-            <g key={`n${i}`} className="wm-node" style={{ opacity: 0 }}>
-              {/* Glow */}
-              <circle cx={`${x}%`} cy={`${y}%`} r={`${r * 2.6}%`}
-                fill="url(#wmGlow)" opacity="0.4" />
-              {/* Sphere */}
+            <g key={`n${i}`}>
+              <circle cx={`${x}%`} cy={`${y}%`} r={`${r * 2.4}%`}
+                fill="url(#wmGlow)" opacity="0.35" />
               <circle cx={`${x}%`} cy={`${y}%`} r={`${r}%`}
                 fill="url(#wmSphere)" />
-              {/* Specular */}
-              <circle cx={`${x - r * 0.28}%`} cy={`${y - r * 0.32}%`}
-                r={`${r * 0.32}%`} fill="white" opacity="0.7" />
+              <circle cx={`${x - r*0.28}%`} cy={`${y - r*0.32}%`}
+                r={`${r * 0.3}%`} fill="white" opacity="0.7" />
             </g>
           );
         })}
