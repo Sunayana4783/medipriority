@@ -80,8 +80,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:3000",
+        "https://medipriority-frontend1-po1i.onrender.com",
         "https://medipriority-frontend1.onrender.com",
-        "https://medipriority-frontend1-76zo.onrender.com",
         os.environ.get("FRONTEND_URL", "*"),
     ],
     allow_methods=["*"],

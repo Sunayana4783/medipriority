@@ -65,8 +65,8 @@ Reassessment alerts: **4,782 → 1,403**. Overall mean wait unchanged — urgenc
 
 | URL | Description |
 |---|---|
-| **Frontend** | `https://medipriority-frontend.onrender.com` |
-| **Backend API** | `https://medipriority-backend.onrender.com/docs` |
+| **Frontend** | `https://medipriority-frontend1-po1i.onrender.com` |
+| **Backend API** | `https://medipriority-backend1-76zo.onrender.com/docs` |
 
 > Note: Render free tier sleeps after 15 minutes. First request may take ~30s to wake up.
 
