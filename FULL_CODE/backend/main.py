@@ -77,16 +77,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://localhost:3000",
-        "https://medipriority-frontend1-po1i.onrender.com",
-        "https://medipriority-frontend1.onrender.com",
-        os.environ.get("FRONTEND_URL", "*"),
-    ],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
 )
 
 app.include_router(patient_router)
