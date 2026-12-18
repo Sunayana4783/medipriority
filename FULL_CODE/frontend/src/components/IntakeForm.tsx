@@ -1,7 +1,12 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../api';
 import type { IntakeResponse } from '../types';
+
+// Browser SpeechRecognition (no API key — built into Chrome/Edge)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const SpeechRecognitionAPI: (new () => any) | undefined =
+  (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
 interface VitalsState {
   bp_systolic: string; bp_diastolic: string;
@@ -11,6 +16,36 @@ interface VitalsState {
 export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeResponse) => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [listening, setListening] = useState(false);
+  const recognizerRef = useRef<any>(null);
+
+  function startVoice() {
+    if (!SpeechRecognitionAPI) {
+      alert('Voice input is not supported in this browser. Use Chrome or Edge.');
+      return;
+    }
+    if (listening) {
+      recognizerRef.current?.stop();
+      setListening(false);
+      return;
+    }
+    const rec = new SpeechRecognitionAPI();
+    rec.lang = 'hi-IN';
+    rec.interimResults = true;
+    rec.continuous = false;
+    recognizerRef.current = rec;
+    rec.onstart = () => setListening(true);
+    rec.onend   = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    rec.onresult = (e: any) => {
+      let transcript = '';
+      for (let i = 0; i < e.results.length; i++) {
+        transcript += e.results[i][0].transcript;
+      }
+      setDemo((d: typeof demo) => ({ ...d, chief_complaint: transcript }));
+    };
+    rec.start();
+  }
 
   const [demo, setDemo] = useState({
     age_years: '', age_months: '', sex: '', pregnant: '',
@@ -130,11 +165,35 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
                 <label className="form-label">
                   Chief complaint <span className="required">*</span>
                 </label>
-                <textarea className="form-textarea" rows={3}
-                  value={demo.chief_complaint} onChange={setD('chief_complaint')}
-                  placeholder="Enter in any language — Hindi, English, Bengali, Telugu, etc." />
-                <span className="form-hint">
-                  Any script accepted. Specific symptoms improve prediction accuracy.
+                {/* Textarea + mic button */}
+                <div style={{ position: 'relative' }}>
+                  <textarea className="form-textarea" rows={3}
+                    value={demo.chief_complaint} onChange={setD('chief_complaint')}
+                    placeholder="Enter in any language — or tap the mic to speak"
+                    style={{ paddingRight: 50 }} />
+                  {/* Mic button — top-right corner of the textarea */}
+                  <button
+                    type="button"
+                    onClick={startVoice}
+                    title={listening ? 'Stop recording' : 'Speak complaint (Hindi / English)'}
+                    style={{
+                      position: 'absolute', right: 10, top: 10,
+                      width: 32, height: 32, borderRadius: '50%',
+                      border: 'none', cursor: 'pointer',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      background: listening ? 'var(--l1)' : 'var(--teal)',
+                      color: 'white', fontSize: 15,
+                      boxShadow: listening ? '0 0 0 4px rgba(180,35,24,0.25)' : 'none',
+                      transition: 'background 0.2s, box-shadow 0.2s',
+                    }}
+                  >
+                    {listening ? '■' : '🎤'}
+                  </button>
+                </div>
+                <span className="form-hint" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  {listening
+                    ? <span style={{ color: 'var(--l1)', fontWeight: 600 }}>Listening… speak now</span>
+                    : 'Any script accepted. Tap the mic to speak instead of typing.'}
                 </span>
               </div>
               <div className="form-grid">
