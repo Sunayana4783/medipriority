@@ -78,9 +78,11 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",        # Vite dev server
-        "http://localhost:3000",        # alternate dev
-        os.environ.get("FRONTEND_URL", "*"),  # production Vercel URL
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://medipriority-frontend.onrender.com",
+        "https://medipriority.onrender.com",
+        os.environ.get("FRONTEND_URL", "*"),
     ],
     allow_methods=["*"],
     allow_headers=["*"],
