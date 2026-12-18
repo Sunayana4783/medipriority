@@ -249,16 +249,13 @@ def _database_url() -> str:
     """Resolve DATABASE_URL; fall back to a local SQLite file for dev/tests."""
     url = os.environ.get("DATABASE_URL", "").strip()
     if url:
-        # SQLAlchemy 2.1+ defaults to psycopg (v3) for postgresql:// URLs.
-        # Force psycopg2 by using postgresql+psycopg2:// scheme so the
-        # deployment works with either psycopg2-binary or psycopg[binary].
-        if url.startswith("postgresql://") and "+psycopg" not in url:
+        # SQLAlchemy 2.1+ on Python 3.14 defaults to psycopg3 (psycopg).
+        # Explicitly force psycopg2 driver so both Python 3.10 (local) and
+        # Python 3.14 (Render) work without installing psycopg v3.
+        if "postgresql" in url and "+psycopg" not in url:
             url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
-        elif url.startswith("postgres://") and "+psycopg" not in url:
-            # Render/Heroku sometimes return postgres:// (without ql)
             url = url.replace("postgres://", "postgresql+psycopg2://", 1)
         return url
-    # Dev fallback keeps the app runnable without PostgreSQL (used by pytest).
     return "sqlite:///./opd_triage_dev.db"
 
 
