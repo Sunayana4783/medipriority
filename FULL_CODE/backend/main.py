@@ -81,6 +81,7 @@ app.add_middleware(
         "http://localhost:5173",
         "http://localhost:3000",
         "https://medipriority-frontend.onrender.com",
+        "https://medipriority-frontend1.onrender.com",
         "https://medipriority.onrender.com",
         os.environ.get("FRONTEND_URL", "*"),
     ],
