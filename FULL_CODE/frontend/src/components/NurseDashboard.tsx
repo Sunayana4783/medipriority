@@ -200,11 +200,6 @@ export default function NurseDashboard({ initial }: { initial: IntakeResponse | 
 
   return (
     <div>
-      <div className="page-header">
-        <h1 className="page-title">Nurse Dashboard</h1>
-        <p className="page-subtitle">Load a patient, review the triage recommendation, and record your clinical decision.</p>
-      </div>
-
       {/* Search */}
       <div className="card" style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>

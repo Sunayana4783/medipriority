@@ -105,15 +105,12 @@ export default function DoctorPanel() {
   return (
     <div>
       <div className="flex-between" style={{ marginBottom: 20 }}>
-        <div>
-          <h1 className="page-title">Doctor Availability</h1>
-          <p className="page-subtitle">Manage real-time doctor status and assign patients from the priority queue.</p>
-        </div>
+        <div />
         <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn btn-outline" onClick={() => setShowAdd(s => !s)}>
+          <button className="btn btn-outline btn-sm" onClick={() => setShowAdd(s => !s)}>
             {showAdd ? 'Cancel' : 'Add Doctor'}
           </button>
-          <button className="btn btn-outline" onClick={refresh}>Refresh</button>
+          <button className="btn btn-outline btn-sm" onClick={refresh}>Refresh</button>
         </div>
       </div>
 

@@ -60,17 +60,6 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
 
   return (
     <div>
-      <motion.div
-        className="page-header"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <h1 className="page-title">New Patient Intake</h1>
-        <p className="page-subtitle">
-          Staff-operated registration. Leave any field blank if the information is not available.
-        </p>
-      </motion.div>
 
       {error && (
         <div className="alert alert-critical">

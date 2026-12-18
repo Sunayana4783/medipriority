@@ -129,19 +129,17 @@ export default function QueueView({ onUrgentCountChange }: {
 
   return (
     <div>
+      {/* Refresh + last-updated */}
       <div className="flex-between" style={{ marginBottom: 20 }}>
-        <div>
-          <h1 className="page-title">Priority Queue</h1>
-          <p className="page-subtitle">
-            Urgency first · FIFO within a level · Refreshes every 10 s
-            {lastRefresh && (
-              <span style={{ color: 'var(--teal)', marginLeft: 10 }}>
-                Last updated: {lastRefresh.toLocaleTimeString()}
-              </span>
-            )}
-          </p>
+        <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-ui)' }}>
+          Urgency first · FIFO within level · Auto-refreshes every 10 s
+          {lastRefresh && (
+            <span style={{ color: 'var(--teal)', marginLeft: 10 }}>
+              Last updated: {lastRefresh.toLocaleTimeString()}
+            </span>
+          )}
         </div>
-        <button className="btn btn-outline" onClick={refresh} disabled={busy}>Refresh</button>
+        <button className="btn btn-outline btn-sm" onClick={refresh} disabled={busy}>Refresh</button>
       </div>
 
       {error && <div className="alert alert-critical"><span>{error}</span></div>}
