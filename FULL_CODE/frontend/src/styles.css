@@ -470,42 +470,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
   font-family: var(--font-ui) !important;
 }
 
-/* ── Neural network watermark background ─────────────────────── */
-/* Applied to the main content area behind all cards */
-.main-area {
-  position: relative;
-}
-
-.main-area::before {
-  content: '';
-  position: fixed;
-  top: 0; left: var(--sidebar-w); right: 0; bottom: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.045;
-  background-image:
-    /* node circles */
-    radial-gradient(circle 3px at 15% 20%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 35% 10%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 3px at 55% 25%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 75% 15%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 3px at 25% 45%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 50% 55%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 3px at 80% 50%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 10% 70%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 3px at 60% 75%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 90% 80%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 3px at 40% 85%, #087E8B 100%, transparent 100%),
-    radial-gradient(circle 2px at 20% 92%, #087E8B 100%, transparent 100%),
-    /* connecting lines via linear gradients */
-    linear-gradient(to right bottom, transparent 48%, rgba(8,126,139,0.6) 49%, rgba(8,126,139,0.6) 51%, transparent 52%),
-    linear-gradient(to right, transparent 14%, rgba(8,126,139,0.4) 14.5%, rgba(8,126,139,0.4) 35%, transparent 35.5%),
-    linear-gradient(to bottom right, transparent 54%, rgba(8,126,139,0.5) 55%, rgba(8,126,139,0.5) 56%, transparent 57%),
-    linear-gradient(to right, transparent 49%, rgba(8,126,139,0.4) 50%, rgba(8,126,139,0.4) 80%, transparent 80.5%),
-    linear-gradient(130deg, transparent 24%, rgba(8,126,139,0.3) 25%, rgba(8,126,139,0.3) 26%, transparent 27%),
-    linear-gradient(50deg, transparent 59%, rgba(8,126,139,0.3) 60%, rgba(8,126,139,0.3) 61%, transparent 62%);
-  background-size: 100% 100%;
-}
+/* ── Background watermark handled by WatermarkBg.tsx SVG component ── */
+/* main-area has no ::before pseudo-element */
 
 /* Ensure content sits above watermark */
 .top-bar, .page-content { position: relative; z-index: 1; }

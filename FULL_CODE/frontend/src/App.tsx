@@ -4,6 +4,7 @@ import DoctorPanel from './components/DoctorPanel';
 import IntakeForm from './components/IntakeForm';
 import NurseDashboard from './components/NurseDashboard';
 import QueueView from './components/QueueView';
+import WatermarkBg from './components/WatermarkBg';
 import type { IntakeResponse } from './types';
 
 type Tab = 'intake' | 'dashboard' | 'queue' | 'doctors';
@@ -115,6 +116,7 @@ export default function App() {
 
       {/* Main area */}
       <div className="main-area">
+        <WatermarkBg />
 
         {/* Top bar */}
         <motion.div className="top-bar"
