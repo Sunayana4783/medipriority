@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
     define: {
       // Makes VITE_API_BASE available to src/api.ts at build time
       __API_BASE__: JSON.stringify(
-        mode === 'production' ? (env.VITE_API_BASE || 'https://medipriority-backend1.onrender.com') : ''
+        mode === 'production' ? (env.VITE_API_BASE || 'https://medipriority-backend1-76zo.onrender.com') : ''
       ),
     },
   };
