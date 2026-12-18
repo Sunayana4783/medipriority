@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { motion } from 'framer-motion';
 import { api } from '../api';
 import type { IntakeResponse } from '../types';
 
@@ -59,12 +60,17 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
 
   return (
     <div>
-      <div className="page-header">
+      <motion.div
+        className="page-header"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
         <h1 className="page-title">New Patient Intake</h1>
         <p className="page-subtitle">
           Staff-operated registration. Leave any field blank if the information is not available.
         </p>
-      </div>
+      </motion.div>
 
       {error && (
         <div className="alert alert-critical">
@@ -73,7 +79,12 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
       )}
 
       <form onSubmit={submit}>
-        <div className="grid-main-side">
+        <motion.div
+          className="grid-main-side"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1, duration: 0.4 }}
+        >
 
           {/* Left column */}
           <div>
@@ -223,17 +234,23 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
               )}
             </div>
 
-            <button type="submit" className="btn btn-teal btn-lg"
-              style={{ width: '100%' }} disabled={busy}>
+            <motion.button
+              type="submit"
+              className="btn btn-teal btn-lg"
+              style={{ width: '100%' }}
+              disabled={busy}
+              whileHover={{ scale: busy ? 1 : 1.02 }}
+              whileTap={{ scale: busy ? 1 : 0.98 }}
+            >
               {busy ? <span className="btn-loading" /> : null}
               {busy ? 'Assessing...' : 'Register and Triage'}
-            </button>
+            </motion.button>
             <p className="form-hint" style={{ textAlign: 'center', marginTop: 8 }}>
               Safety rules run first. ML model is bypassed when vital signs are critical.
             </p>
           </div>
 
-        </div>
+        </motion.div>
       </form>
     </div>
   );

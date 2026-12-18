@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Cell,
@@ -197,7 +198,14 @@ export default function DoctorPanel() {
           const meta = STATUS_META[doc.status];
           const isLoading = busy === doc.doctor_id;
           return (
-            <div key={doc.doctor_id} className="doctor-card">
+            <motion.div
+              key={doc.doctor_id}
+              className="doctor-card"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              whileHover={{ y: -2 }}
+            >
               <div className="doctor-avatar" style={{
                 background: doc.status === 'available' ? 'var(--teal)' :
                             doc.status === 'in_consultation' ? 'var(--navy)' :
@@ -254,7 +262,7 @@ export default function DoctorPanel() {
                   </button>
                 )}
               </div>
-            </div>
+            </motion.div>
           );
         })
       )}

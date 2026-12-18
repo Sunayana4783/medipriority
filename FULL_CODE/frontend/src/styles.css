@@ -148,6 +148,7 @@ body {
   transition: background 0.15s, color 0.15s;
   font-family: var(--font);
   white-space: nowrap;
+  position: relative;  /* needed for active indicator layoutId */
 }
 
 .nav-tab:hover { background: rgba(255,255,255,0.1); color: var(--white); }
@@ -829,14 +830,32 @@ body {
 .empty-title { font-size: 1rem; font-weight: 600; color: var(--text); }
 .empty-desc { font-size: 0.85rem; margin-top: 4px; }
 
-/* ── Loading Spinner ─────────────────────────────────────────── */
-.spinner {
-  width: 36px; height: 36px;
-  border: 3px solid var(--pale-teal);
-  border-top-color: var(--teal);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin: 20px auto;
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes popIn   { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes countUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.animate-fade  { animation: fadeIn  0.35s ease both; }
+.animate-slide { animation: slideIn 0.35s ease both; }
+.animate-pop   { animation: popIn   0.25s ease both; }
+
+/* stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
+
+/* card hover lift */
+.card-hover {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card-hover:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 /* ── Tooltip ─────────────────────────────────────────────────── */
@@ -894,3 +913,90 @@ body {
 .mb-14        { margin-bottom: 14px; }
 .flex-center  { display: flex; align-items: center; gap: 8px; }
 .flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+/* ── Loading Spinner ─────────────────────────────────────────── */
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--pale-teal);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 20px auto;
+}
+
+/* ── Live pulse dot ──────────────────────────────────────────── */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.4); }
+}
+.live-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--l5);
+  animation: livePulse 1.4s ease-in-out infinite;
+  margin-right: 6px;
+}
+.live-dot.urgent { background: var(--l1); }
+
+/* ── Number count-up ─────────────────────────────────────────── */
+.count-up {
+  display: inline-block;
+  animation: countUp 0.5s ease both;
+}
+
+/* ── Progress ring ───────────────────────────────────────────── */
+.progress-ring circle {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Page transition wrapper ─────────────────────────────────── */
+.page-enter {
+  animation: fadeIn 0.3s ease both;
+}
+
+/* ── Scrollable section snap ─────────────────────────────────── */
+.snap-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: calc(100vh - 64px);
+}
+.snap-section {
+  scroll-snap-align: start;
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+}
+
+/* ── Glassmorphism card (for highlights) ─────────────────────── */
+.glass-card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Alert pulse (critical) ──────────────────────────────────── */
+@keyframes alertPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(180, 35, 24, 0); }
+}
+.alert-pulse {
+  animation: alertPulse 2s infinite;
+}
+
+/* ── Smooth number transition ────────────────────────────────── */
+.stat-value {
+  transition: color 0.3s ease;
+}
+
+/* ── Queue item slide in ─────────────────────────────────────── */
+.queue-item {
+  animation: slideIn 0.25s ease both;
+}
+
+/* ── Recharts smooth ─────────────────────────────────────────── */
+.recharts-line {
+  transition: stroke-dashoffset 1s ease;
+}

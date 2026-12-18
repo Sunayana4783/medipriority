@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../api';
 import type { IntakeResponse, PredictionRecord, Recommendation, VisitDetail } from '../types';
 
@@ -227,9 +228,15 @@ export default function NurseDashboard({ initial }: { initial: IntakeResponse | 
       </div>
 
       {message && (
-        <div className={`alert alert-${message.type === 'success' ? 'success' : message.type === 'warning' ? 'warning' : 'critical'}`}>
+        <motion.div
+          className={`alert alert-${message.type === 'success' ? 'success' : message.type === 'warning' ? 'warning' : 'critical'}`}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
           <span>{message.text}</span>
-        </div>
+        </motion.div>
       )}
 
       {detail && (
@@ -283,7 +290,20 @@ export default function NurseDashboard({ initial }: { initial: IntakeResponse | 
               })()}
             </div>
 
-            {rec && <div style={{ marginBottom: 16 }}><RecommendationCard rec={rec} /></div>}
+      {rec && (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={rec.prediction_id}
+            style={{ marginBottom: 16 }}
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3 }}
+          >
+            <RecommendationCard rec={rec} />
+          </motion.div>
+        </AnimatePresence>
+      )}
 
             <div className="card" style={{ marginBottom: 16 }}>
               <div className="flex-between">

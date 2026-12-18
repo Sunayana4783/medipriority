@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Cell, PieChart, Pie, Legend,
@@ -15,6 +16,24 @@ const LEVEL_NAMES: Record<string, string> = {
   '4': 'L4 Less Urgent',   '5': 'L5 Non-Urgent',
 };
 
+function AnimatedNumber({ value }: { value: number }) {
+  const [display, setDisplay] = useState(0);
+  useEffect(() => {
+    const start = display;
+    const diff = value - start;
+    if (diff === 0) return;
+    const steps = 20;
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      setDisplay(Math.round(start + (diff * step) / steps));
+      if (step >= steps) clearInterval(timer);
+    }, 20);
+    return () => clearInterval(timer);
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <span>{display}</span>;
+}
+
 function QueueItemRow({ entry, rank, nurseLane, onRaise }: {
   entry: QueueEntry; rank: number; nurseLane?: boolean;
   onRaise: (visitId: string, level: number) => void;
@@ -23,7 +42,14 @@ function QueueItemRow({ entry, rank, nurseLane, onRaise }: {
   const overdue = entry.reassessment_alert;
 
   return (
-    <li className={`queue-item${overdue ? ' has-alert' : ''}`}>
+    <motion.li
+      className={`queue-item${overdue ? ' has-alert' : ''}`}
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 20 }}
+      transition={{ duration: 0.25 }}
+      layout
+    >
       <div className="queue-rank">{rank}</div>
       <span className={`level-badge lvl-${lvl}`} title={LEVEL_NAMES[lvl]}>
         <span className="level-dot" /> L{lvl}
@@ -49,7 +75,7 @@ function QueueItemRow({ entry, rank, nurseLane, onRaise }: {
           </button>
         )}
       </div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -128,38 +154,34 @@ export default function QueueView({ onUrgentCountChange }: {
       )}
 
       {q && (
-        <div className="stat-grid" style={{ marginBottom: 20 }}>
-          <div className="stat-card urgent">
-            <div className="stat-label">Urgent (L1/L2)</div>
-            <div className="stat-value urgent">{q.capacity.urgent_patients_waiting}</div>
-            <div className="stat-change">Waiting in main queue</div>
-          </div>
-          <div className="stat-card info">
-            <div className="stat-label">Main Queue</div>
-            <div className="stat-value">{q.statistics.main_queue_length}</div>
-            <div className="stat-change">Total waiting</div>
-          </div>
-          <div className="stat-card warning">
-            <div className="stat-label">Nurse Assessment</div>
-            <div className="stat-value">{q.statistics.nurse_assessment_queue_length}</div>
-            <div className="stat-change">ABSTAIN lane</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Mean Wait</div>
-            <div className="stat-value">{q.statistics.mean_wait_minutes} <span style={{ fontSize: '1rem', fontWeight: 400 }}>min</span></div>
-            <div className="stat-change">Main queue average</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Max Wait</div>
-            <div className="stat-value">{q.statistics.max_wait_minutes.toFixed(0)} <span style={{ fontSize: '1rem', fontWeight: 400 }}>min</span></div>
-            <div className="stat-change">Longest wait</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Doctors Available</div>
-            <div className="stat-value">{q.capacity.doctors_available}</div>
-            <div className="stat-change">of {q.capacity.doctors_available + q.capacity.doctors_busy} total</div>
-          </div>
-        </div>
+        <motion.div
+          className="stat-grid"
+          style={{ marginBottom: 20 }}
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
+        >
+          {[
+            { label: 'Urgent (L1/L2)', value: q.capacity.urgent_patients_waiting, change: 'Waiting in main queue', cls: 'urgent' },
+            { label: 'Main Queue',     value: q.statistics.main_queue_length,          change: 'Total waiting',     cls: 'info' },
+            { label: 'Nurse Assessment',value: q.statistics.nurse_assessment_queue_length, change: 'ABSTAIN lane', cls: 'warning' },
+            { label: 'Mean Wait',       value: q.statistics.mean_wait_minutes,          change: 'minutes average',  cls: '' },
+            { label: 'Max Wait',        value: Math.round(q.statistics.max_wait_minutes), change: 'minutes longest', cls: '' },
+            { label: 'Doctors Available',value: q.capacity.doctors_available,           change: `of ${q.capacity.doctors_available + q.capacity.doctors_busy} total`, cls: '' },
+          ].map(s => (
+            <motion.div
+              key={s.label}
+              className={`stat-card card-hover ${s.cls}`}
+              variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
+            >
+              <div className="stat-label">{s.label}</div>
+              <div className={`stat-value${s.cls === 'urgent' ? ' urgent' : ''}`}>
+                <AnimatedNumber value={s.value} />
+              </div>
+              <div className="stat-change">{s.change}</div>
+            </motion.div>
+          ))}
+        </motion.div>
       )}
 
       {q && (
@@ -224,11 +246,13 @@ export default function QueueView({ onUrgentCountChange }: {
               {q.main_queue.length === 0 ? (
                 <div className="empty-state"><div className="empty-title">Main queue is empty</div></div>
               ) : (
-                <ul className="queue-list">
-                  {q.main_queue.map((e, i) => (
-                    <QueueItemRow key={e.visit_id} entry={e} rank={i + 1} onRaise={handleRaise} />
-                  ))}
-                </ul>
+                <AnimatePresence>
+                  <ul className="queue-list">
+                    {q.main_queue.map((e, i) => (
+                      <QueueItemRow key={e.visit_id} entry={e} rank={i + 1} onRaise={handleRaise} />
+                    ))}
+                  </ul>
+                </AnimatePresence>
               )}
             </>
           )}
