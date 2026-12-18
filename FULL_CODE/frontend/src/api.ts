@@ -1,10 +1,25 @@
 // Thin fetch wrapper over the FastAPI backend.
 // In development: Vite proxies /api -> localhost:8000
-// In production:  __API_BASE__ is replaced at build time with VITE_API_BASE
+// In production: points directly to Render backend
 declare const __API_BASE__: string;
-const BASE = (typeof __API_BASE__ !== 'undefined' && __API_BASE__)
-  ? `${__API_BASE__}/api`
-  : '/api';
+
+const PROD_BACKEND = 'https://medipriority-backend1-76zo.onrender.com';
+
+const BASE = (() => {
+  // Check if we're in development (localhost)
+  if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+    return '/api';
+  }
+  // Production: use injected env var, or fallback to hardcoded URL
+  try {
+    if (typeof __API_BASE__ !== 'undefined' && __API_BASE__) {
+      return `${__API_BASE__}/api`;
+    }
+  } catch {
+    // __API_BASE__ not defined
+  }
+  return `${PROD_BACKEND}/api`;
+})();
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
