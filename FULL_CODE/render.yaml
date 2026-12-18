@@ -1,0 +1,32 @@
+services:
+  # ── Backend (FastAPI) ──────────────────────────────────────────
+  - type: web
+    name: medipriority-backend
+    runtime: python
+    rootDir: FULL_CODE
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # you paste this in Render dashboard
+      - key: FRONTEND_URL
+        sync: false          # paste your Vercel/Render frontend URL after deploy
+      - key: DEBUG
+        value: false
+      - key: SECRET_KEY
+        generateValue: true  # Render auto-generates a secure random key
+
+  # ── Frontend (React/Vite static site) ─────────────────────────
+  - type: web
+    name: medipriority-frontend
+    runtime: static
+    rootDir: FULL_CODE/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        sync: false          # paste your backend URL after backend deploys
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
