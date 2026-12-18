@@ -26,6 +26,16 @@ class TestLevel1:
         if lvl == 1:
             assert "<85%" in reason
 
+    def test_compound_spo2_resp_distress(self):
+        """SpO2 85–89% WITH resp distress keywords → Level 1 (primer Step A compound rule)."""
+        lvl, _ = check_level1(age=35, preg="N", sbp=120, hr=88, spo2=87,
+                               text_lower="saans nahi le pa raha")
+        assert lvl == 1
+        # SpO2 87% WITHOUT resp distress → Level 2 only (not Level 1)
+        lvl2, _ = check_level1(age=35, preg="N", sbp=120, hr=88, spo2=87,
+                                text_lower="chest pain mild")
+        assert lvl2 is None
+
     def test_adult_systolic_below_80(self):
         lvl, reason = check_level1(age=35, preg="N", sbp=79, hr=88, spo2=95)
         assert lvl == 1 and "< 80" in reason

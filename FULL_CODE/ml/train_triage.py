@@ -125,10 +125,10 @@ def main():
     df_tr, df_val, lbl_tr, lbl_val = make_train_val_split(train, labels)
     print(f"  Train: {len(df_tr)}  Val: {len(df_val)}")
 
-    # ── TF-IDF vectorisers ────────────────────────────────────────────────────
+    # ── TF-IDF vectorisers — fit on TRAINING PARTITION ONLY (no leakage) ──────
     if not (MODELS / "word_tfidf.joblib").exists():
-        print("  Fitting TF-IDF vectorisers...")
-        fit_and_save(train["chief_complaint"].tolist(), MODELS)
+        print("  Fitting TF-IDF vectorisers on training partition only...")
+        fit_and_save(df_tr["chief_complaint"].tolist(), MODELS)
     word_vec, char_vec = load_vectorisers(MODELS)
 
     # ── Build feature matrices ────────────────────────────────────────────────

@@ -167,6 +167,15 @@ def check_level1(
     if _lt(spo2, 85):
         reasons.append(f"SpO2 {_safe(spo2):.0f}% <85%")
 
+    # Compound rule: SpO2 85–89% WITH severe respiratory distress = Level 1
+    # Primer Step A: "SpO2 < 90% together with severe respiratory distress"
+    if _safe(spo2) is not None and 85 <= _safe(spo2) < 90:
+        resp_kws = ["cannot breathe", "gasping", "saans nahi le", "saans bilkul",
+                    "saans ukhad", "pasli chal", "chest indrawing", "choking",
+                    "rf_resp_distress", "resp_distress", "saans nahi"]
+        if any(kw in text_lower for kw in resp_kws):
+            reasons.append(f"SpO2 {_safe(spo2):.0f}% with severe respiratory distress")
+
     # Severe hypotension — adult (age ≥ 10)
     if _ge(age, 10) and _lt(sbp, 80):
         reasons.append(f"SBP {_safe(sbp):.0f} < 80 mmHg (adult/older child)")
@@ -322,28 +331,30 @@ def escalate(
 # ── Self-test ─────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     tests = [
-        # (age, preg, sbp, dbp, hr, temp, spo2, expected_level, description)
-        (35,   "N",  120, 80,  88,  37.0, 99,  None, "normal adult"),
-        (35,   "N",  120, 80,  88,  37.0, 83,  1,    "SpO2 83% → Level 1"),
-        (35,   "N",  70,  50,  88,  37.0, 96,  1,    "SBP 70 → Level 1 adult"),
-        (35,   "N",  120, 80,  88,  37.0, 88,  2,    "SpO2 88% → Level 2"),
-        (35,   "N",  85,  60,  88,  37.0, 96,  2,    "SBP 85 → Level 2 adult"),
-        (35,   "N",  230, 90,  88,  37.0, 96,  2,    "SBP 230 → Level 2 adult"),
-        (35,   "N",  120, 80, 135,  37.0, 96,  2,    "HR 135 → Level 2 adult"),
-        (35,   "N",  120, 80,  88,  34.5, 96,  2,    "Temp 34.5 → Level 2"),
-        (35,   "Y",  165, 80,  88,  37.0, 96,  2,    "SBP 165 pregnant → Level 2"),
-        (35,   "Y",  120, 115, 88,  37.0, 96,  2,    "DBP 115 pregnant → Level 2"),
-        (0.1,  "N",  None,None, 90,  38.5, 96,  2,    "Infant <3mo temp 38.5 → Level 2"),
-        (5,    "N",  120, 80, 145,  37.0, 96,  2,    "HR 145 in child 3-8y → Level 2"),
-        (3,    "N",  120, 80,  50,  37.0, 96,  1,    "HR 50 in child <8y → Level 1"),
-        (35,   "N",  120, 80, 115,  37.0, 96,  None, "HR 115 adult → amber not forced"),
+        # (age, preg, sbp, dbp, hr, temp, spo2, expected_level, description, text_lower)
+        (35,   "N",  120, 80,  88,  37.0, 99,  None, "normal adult",                            ""),
+        (35,   "N",  120, 80,  88,  37.0, 83,  1,    "SpO2 83% → Level 1",                      ""),
+        (35,   "N",  120, 80,  88,  37.0, 87,  1,    "SpO2 87% + resp distress → Level 1",      "saans nahi le pa raha gasping"),
+        (35,   "N",  120, 80,  88,  37.0, 87,  2,    "SpO2 87% no resp distress → Level 2",     "chest pain fever"),
+        (35,   "N",  70,  50,  88,  37.0, 96,  1,    "SBP 70 → Level 1 adult",                  ""),
+        (35,   "N",  120, 80,  88,  37.0, 88,  2,    "SpO2 88% → Level 2",                      ""),
+        (35,   "N",  85,  60,  88,  37.0, 96,  2,    "SBP 85 → Level 2 adult",                  ""),
+        (35,   "N",  230, 90,  88,  37.0, 96,  2,    "SBP 230 → Level 2 adult",                 ""),
+        (35,   "N",  120, 80, 135,  37.0, 96,  2,    "HR 135 → Level 2 adult",                  ""),
+        (35,   "N",  120, 80,  88,  34.5, 96,  2,    "Temp 34.5 → Level 2",                     ""),
+        (35,   "Y",  165, 80,  88,  37.0, 96,  2,    "SBP 165 pregnant → Level 2",              ""),
+        (35,   "Y",  120, 115, 88,  37.0, 96,  2,    "DBP 115 pregnant → Level 2",              ""),
+        (0.1,  "N",  None,None, 90, 38.5, 96,  2,    "Infant <3mo temp 38.5 → Level 2",         ""),
+        (5,    "N",  120, 80, 145,  37.0, 96,  2,    "HR 145 in child 3-8y → Level 2",          ""),
+        (3,    "N",  120, 80,  50,  37.0, 96,  1,    "HR 50 in child <8y → Level 1",            ""),
+        (35,   "N",  120, 80, 115,  37.0, 96,  None, "HR 115 adult → amber not forced",         ""),
     ]
 
     print("escalation_rules self-test")
     print("-" * 60)
     all_pass = True
-    for age, preg, sbp, dbp, hr, temp, spo2, expected, desc in tests:
-        lvl, reason = escalate(age, preg, sbp, dbp, hr, temp, spo2)
+    for age, preg, sbp, dbp, hr, temp, spo2, expected, desc, txt in tests:
+        lvl, reason = escalate(age, preg, sbp, dbp, hr, temp, spo2, txt)
         ok = lvl == expected
         status = "PASS" if ok else "FAIL"
         if not ok:

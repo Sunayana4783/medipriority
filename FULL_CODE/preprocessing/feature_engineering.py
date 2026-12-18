@@ -184,8 +184,8 @@ if __name__ == "__main__":
 
     # Fit vectorisers if not already saved
     if not (models / "word_tfidf.joblib").exists():
-        print("Fitting TF-IDF vectorisers...")
-        fit_and_save(train["chief_complaint"].tolist(), models)
+        print("Fitting TF-IDF vectorisers on training partition only...")
+        fit_and_save(tr_df["chief_complaint"].tolist(), models)
 
     word_vec, char_vec = load_vectorisers(models)
 
