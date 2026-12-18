@@ -1,0 +1,53 @@
+# ── Organizer datasets (must NOT be committed) ────────────────────────────────
+data/
+# Models are large – exclude from git but keep in ZIP
+FULL_CODE/models/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Environment files ─────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Testing / coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+FULL_CODE/frontend/dist/
+FULL_CODE/frontend/.vite/
+
+# ── OS artefacts ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Generated reports (keep source, ignore large outputs) ─────────────────────
+FULL_CODE/data_analysis/figures/
+
+# ── Submission CSV must be committed ─────────────────────────────────────────
+!submission/H1_predictions.csv

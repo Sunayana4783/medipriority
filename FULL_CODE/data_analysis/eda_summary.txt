@@ -1,0 +1,147 @@
+=================================================================
+  HC-01 EDA REPORT
+=================================================================
+
+-------------------------------------------------------
+  1. Triage Level Distribution
+-------------------------------------------------------
+  Level 1:     89  (0.4%)
+  Level 2:    766  (3.6%)
+  Level 3:   3959  (18.5%)
+  Level 4:   9677  (45.1%)
+  Level 5:   6964  (32.5%)
+
+  true_emergency=1: 855  (4.0%)
+  assessable=0  : 413  (1.9%)
+
+-------------------------------------------------------
+  2. Department Distribution
+-------------------------------------------------------
+  General Medicine                          8915  (41.6%)
+  General Surgery                           2358  (11.0%)
+  Paediatrics                               2016  (9.4%)
+  Orthopaedics                              1753  (8.2%)
+  Obstetrics & Gynaecology                  1198  (5.6%)
+  Pulmonology/Chest & TB                    1007  (4.7%)
+  Emergency/Casualty                         855  (4.0%)
+  Ophthalmology                              817  (3.8%)
+  Dermatology                                700  (3.3%)
+  ENT                                        695  (3.2%)
+  Dental                                     682  (3.2%)
+  Psychiatry                                 283  (1.3%)
+  Cardiology                                 176  (0.8%)
+
+-------------------------------------------------------
+  3. Red-Flag Frequency
+-------------------------------------------------------
+  Visits with ≥1 flag: 786  (3.7%)
+  RF_CHEST_PAIN_CARDIAC                      131  (0.61%)
+  RF_CHILD_DANGER_SIGNS                       94  (0.44%)
+  RF_RESP_DISTRESS                            71  (0.33%)
+  RF_ALTERED_SENSORIUM                        69  (0.32%)
+  RF_SEIZURE                                  59  (0.27%)
+  RF_DENGUE_WARNING                           49  (0.23%)
+  RF_TRAUMA_MAJOR                             46  (0.21%)
+  RF_SEVERE_DEHYDRATION                       46  (0.21%)
+  RF_STROKE_SIGNS                             43  (0.20%)
+  RF_SUICIDAL                                 42  (0.20%)
+  RF_POISONING                                39  (0.18%)
+  RF_SEPSIS_SIGNS                             37  (0.17%)
+  RF_SNAKEBITE                                37  (0.17%)
+  RF_PREGNANCY_BLEEDING                       37  (0.17%)
+  RF_ACUTE_ABDOMEN                            36  (0.17%)
+  RF_SEVERE_BLEEDING                          35  (0.16%)
+  RF_HIGH_FEVER_INFANT                        25  (0.12%)
+  RF_ANAPHYLAXIS                              19  (0.09%)
+  RF_ECLAMPSIA_SIGNS                          15  (0.07%)
+  RF_REDUCED_FETAL_MOVEMENT                   10  (0.05%)
+  RF_MENINGITIS_SIGNS                         10  (0.05%)
+  RF_THUNDERCLAP_HEADACHE                     10  (0.05%)
+  RF_HYPOGLYCAEMIA                            10  (0.05%)
+  RF_ACUTE_PSYCHOSIS_AGITATION                 9  (0.04%)
+  RF_EYE_EMERGENCY                             9  (0.04%)
+  RF_DKA_SIGNS                                 8  (0.04%)
+  RF_SCORPION_STING                            7  (0.03%)
+  RF_TESTICULAR_TORSION                        6  (0.03%)
+  RF_HEAT_STROKE                               4  (0.02%)
+  RF_BURNS_MAJOR                               3  (0.01%)
+
+-------------------------------------------------------
+  4. Vital Sign Summary (cleaned)
+-------------------------------------------------------
+  bp_systolic          missing: 21.1%
+  bp_diastolic         missing: 21.1%
+  pulse_bpm            missing: 9.9%
+  temp_c               missing: 11.0%
+  spo2_pct             missing: 11.9%
+
+  sbp     n=  16652  min=60.0  p5=100.0  median=120.0  p95=160.0  max=242.0
+  dbp     n=  16652  min=38.0  p5=60.0  median=76.0  p95=100.0  max=132.0
+  hr      n=  19164  min=26.0  p5=65.0  median=86.0  p95=128.0  max=196.0
+  temp    n=  18982  min=36.3  p5=36.6  median=37.1  p95=39.1  max=41.2
+  spo2    n=  18643  min=61.0  p5=96.0  median=99.0  p95=100.0  max=100.0
+  age     n=  21455  min=0.0  p5=2.0  median=34.0  p95=75.3  max=87.0
+
+-------------------------------------------------------
+  4b. Raw vital plausibility issues
+-------------------------------------------------------
+  BP Systolic          out-of-range=271  zero-entries=271
+  BP Diastolic         out-of-range=284  zero-entries=271
+  Pulse                out-of-range=169
+  Temp (°C) after F→C  out-of-range=119
+  SpO2                 out-of-range=254
+
+-------------------------------------------------------
+  5. Emergency vs Non-emergency vital means (cleaned)
+-------------------------------------------------------
+  sbp     non-emerg=124.2  emergency=129.3
+  dbp     non-emerg=77.5  emergency=79.9
+  hr      non-emerg=88.4  emergency=104.3
+  temp    non-emerg=37.4  emergency=37.3
+  spo2    non-emerg=98.6  emergency=96.8
+
+-------------------------------------------------------
+  6. Chief Complaint Analysis
+-------------------------------------------------------
+  Length stats:
+count    21455.000000
+mean        60.803869
+std         25.948480
+min          0.000000
+25%         43.000000
+50%         60.000000
+75%         78.000000
+max        178.000000
+
+  Script distribution (2000-row sample):
+    Latin/Romanised            1847  (92.3%)
+    Devanagari                  121  (6.0%)
+    other/mixed                  32  (1.6%)
+
+  Uninformative complaints (exact match): 488  (2.3%)
+  assessable=0 cases: 413  overlap: 293
+
+-------------------------------------------------------
+  7. Arrival Pattern (arrival_log)
+-------------------------------------------------------
+  Patients/day: min=249  median=846  mean=798  max=1165
+  Consult mins: min=0.3  median=0.7  max=4.4
+
+-------------------------------------------------------
+  8. Time-based Train/Val Split Quality Check
+-------------------------------------------------------
+  Train: 17164  Val: 4291
+  Train level dist: L1=71  L2=620  L3=3131  L4=7747  L5=5595
+  Train emergency rate: 0.040
+  Val level dist: L1=18  L2=146  L3=828  L4=1930  L5=1369
+  Val emergency rate: 0.038
+
+-------------------------------------------------------
+  9. Key Feature Engineering Implications
+-------------------------------------------------------
+  [age]       age_months / 12 when available, else age_years
+  [vitals]    clip + °F→°C + swap inverted BP + missingness flags
+  [text]      char n-gram TF-IDF (handles multilingual transliteration)
+  [pregnant]  binary flag (Y=1, else 0)
+  [age_band]  infant(<3m), child(<12), adult — impacts vital thresholds
+  [n_usable]  count of non-null cleaned vitals (drives ABSTAIN rule)

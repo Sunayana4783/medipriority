@@ -1,0 +1,365 @@
+======================================================================
+  HC-01 DATA INSPECTION REPORT
+======================================================================
+  Generated from: C:\Users\sunay\Desktop\Zenith\teamID_H1
+
+
+------------------------------------------------------------
+  intake_train.csv  —  shape (21455, 15)
+------------------------------------------------------------
+  Columns (15): ['visit_id', 'arrival_ts', 'age_years', 'age_months', 'sex', 'pregnant', 'arrival_mode', 'bp_systolic', 'bp_diastolic', 'pulse_bpm', 'temp_c', 'spo2_pct', 'chief_complaint', 'known_conditions', 'current_medications']
+
+  Dtypes:
+    visit_id                       object
+    arrival_ts                     object
+    age_years                      object
+    age_months                     object
+    sex                            object
+    pregnant                       object
+    arrival_mode                   object
+    bp_systolic                    object
+    bp_diastolic                   object
+    pulse_bpm                      object
+    temp_c                         object
+    spo2_pct                       object
+    chief_complaint                object
+    known_conditions               object
+    current_medications            object
+
+  Missing values:
+    visit_id                       NaN=     0  (  0.0%)  empty_str=0
+    arrival_ts                     NaN=     0  (  0.0%)  empty_str=0
+    age_years                      NaN=     0  (  0.0%)  empty_str=0
+    age_months                     NaN=     0  (  0.0%)  empty_str=20657
+    sex                            NaN=     0  (  0.0%)  empty_str=0
+    pregnant                       NaN=     0  (  0.0%)  empty_str=14839
+    arrival_mode                   NaN=     0  (  0.0%)  empty_str=0
+    bp_systolic                    NaN=     0  (  0.0%)  empty_str=4532
+    bp_diastolic                   NaN=     0  (  0.0%)  empty_str=4532
+    pulse_bpm                      NaN=     0  (  0.0%)  empty_str=2122
+    temp_c                         NaN=     0  (  0.0%)  empty_str=2354
+    spo2_pct                       NaN=     0  (  0.0%)  empty_str=2558
+    chief_complaint                NaN=     0  (  0.0%)  empty_str=100
+    known_conditions               NaN=     0  (  0.0%)  empty_str=9157
+    current_medications            NaN=     0  (  0.0%)  empty_str=6737
+
+  arrival_ts range: 2026-08-03 08:00:51 → 2026-08-29 13:58:02
+  Unique OPD dates: 27
+
+------------------------------------------------------------
+  intake_train — numeric vital ranges (raw, before cleaning)
+------------------------------------------------------------
+  bp_systolic          n=  16923  min=0.0  p5=98.0  median=120.0  p95=160.0  max=242.0
+  bp_diastolic         n=  16923  min=0.0  p5=60.0  median=76.0  p95=100.0  max=198.0
+  pulse_bpm            n=  19333  min=1.0  p5=64.0  median=86.0  p95=128.0  max=1544.0
+  temp_c               n=  19101  min=3.6  p5=36.6  median=37.1  p95=39.6  max=391.0
+  spo2_pct             n=  18897  min=0.0  p5=96.0  median=99.0  p95=100.0  max=999.0
+  age_years            n=  21455  min=0.0  p5=2.0  median=34.0  p95=75.3  max=87.0
+  age_months           n=    798  min=0.0  p5=1.0  median=10.0  p95=22.0  max=23.0
+
+------------------------------------------------------------
+  intake_train — categorical distributions
+------------------------------------------------------------
+
+  sex:
+    F                                          11454  (53.4%)
+    M                                           9957  (46.4%)
+    Other                                         44  (0.2%)
+
+  pregnant:
+                                               14839  (69.2%)
+    N                                           5285  (24.6%)
+    Y                                            715  (3.3%)
+    unknown                                      616  (2.9%)
+
+  arrival_mode:
+    walk-in                                    18669  (87.0%)
+    brought by family                           2343  (10.9%)
+    ambulance-referred                           443  (2.1%)
+
+  chief_complaint: total=21455  empty/uninformative=246  (1.1%)
+
+------------------------------------------------------------
+  train_labels.csv  —  shape (21455, 6)
+------------------------------------------------------------
+  Columns (6): ['visit_id', 'triage_level', 'department', 'true_emergency', 'red_flags', 'assessable']
+
+  Dtypes:
+    visit_id                       object
+    triage_level                   object
+    department                     object
+    true_emergency                 object
+    red_flags                      object
+    assessable                     object
+
+  Missing values:
+    visit_id                       NaN=     0  (  0.0%)  empty_str=0
+    triage_level                   NaN=     0  (  0.0%)  empty_str=0
+    department                     NaN=     0  (  0.0%)  empty_str=0
+    true_emergency                 NaN=     0  (  0.0%)  empty_str=0
+    red_flags                      NaN=     0  (  0.0%)  empty_str=20669
+    assessable                     NaN=     0  (  0.0%)  empty_str=0
+
+------------------------------------------------------------
+  train_labels — triage_level distribution
+------------------------------------------------------------
+    4                                           9677  (45.1%)
+    5                                           6964  (32.5%)
+    3                                           3959  (18.5%)
+    2                                            766  (3.6%)
+    1                                             89  (0.4%)
+
+------------------------------------------------------------
+  train_labels — department distribution
+------------------------------------------------------------
+    General Medicine                            8915  (41.6%)
+    General Surgery                             2358  (11.0%)
+    Paediatrics                                 2016  (9.4%)
+    Orthopaedics                                1753  (8.2%)
+    Obstetrics & Gynaecology                    1198  (5.6%)
+    Pulmonology/Chest & TB                      1007  (4.7%)
+    Emergency/Casualty                           855  (4.0%)
+    Ophthalmology                                817  (3.8%)
+    Dermatology                                  700  (3.3%)
+    ENT                                          695  (3.2%)
+    Dental                                       682  (3.2%)
+    Psychiatry                                   283  (1.3%)
+    Cardiology                                   176  (0.8%)
+
+------------------------------------------------------------
+  train_labels — true_emergency distribution
+------------------------------------------------------------
+    0                                          20600  (96.0%)
+    1                                            855  (4.0%)
+
+------------------------------------------------------------
+  train_labels — assessable distribution
+------------------------------------------------------------
+    1                                          21042  (98.1%)
+    0                                            413  (1.9%)
+
+------------------------------------------------------------
+  train_labels — red_flag frequency (top 30)
+------------------------------------------------------------
+  Visits with ≥1 red flag: 786  (3.7%)
+
+  RF_CHEST_PAIN_CARDIAC                      131  (0.61%)
+  RF_CHILD_DANGER_SIGNS                       94  (0.44%)
+  RF_RESP_DISTRESS                            71  (0.33%)
+  RF_ALTERED_SENSORIUM                        69  (0.32%)
+  RF_SEIZURE                                  59  (0.27%)
+  RF_DENGUE_WARNING                           49  (0.23%)
+  RF_TRAUMA_MAJOR                             46  (0.21%)
+  RF_SEVERE_DEHYDRATION                       46  (0.21%)
+  RF_STROKE_SIGNS                             43  (0.20%)
+  RF_SUICIDAL                                 42  (0.20%)
+  RF_POISONING                                39  (0.18%)
+  RF_SEPSIS_SIGNS                             37  (0.17%)
+  RF_SNAKEBITE                                37  (0.17%)
+  RF_PREGNANCY_BLEEDING                       37  (0.17%)
+  RF_ACUTE_ABDOMEN                            36  (0.17%)
+  RF_SEVERE_BLEEDING                          35  (0.16%)
+  RF_HIGH_FEVER_INFANT                        25  (0.12%)
+  RF_ANAPHYLAXIS                              19  (0.09%)
+  RF_ECLAMPSIA_SIGNS                          15  (0.07%)
+  RF_REDUCED_FETAL_MOVEMENT                   10  (0.05%)
+  RF_MENINGITIS_SIGNS                         10  (0.05%)
+  RF_THUNDERCLAP_HEADACHE                     10  (0.05%)
+  RF_HYPOGLYCAEMIA                            10  (0.05%)
+  RF_ACUTE_PSYCHOSIS_AGITATION                 9  (0.04%)
+  RF_EYE_EMERGENCY                             9  (0.04%)
+  RF_DKA_SIGNS                                 8  (0.04%)
+  RF_SCORPION_STING                            7  (0.03%)
+  RF_TESTICULAR_TORSION                        6  (0.03%)
+  RF_HEAT_STROKE                               4  (0.02%)
+  RF_BURNS_MAJOR                               3  (0.01%)
+
+------------------------------------------------------------
+  train_labels — triage_level × true_emergency
+------------------------------------------------------------
+true_emergency     0    1
+triage_level             
+1                  0   89
+2                  0  766
+3               3959    0
+4               9677    0
+5               6964    0
+
+------------------------------------------------------------
+  train_labels — triage_level × assessable
+------------------------------------------------------------
+assessable      0     1
+triage_level           
+1               2    87
+2              13   753
+3              85  3874
+4             172  9505
+5             141  6823
+
+
+------------------------------------------------------------
+  Proposed time-based train/val split
+------------------------------------------------------------
+  Total rows : 21455
+  Train (80%): 17164 rows  up to 2026-08-24 12:33:19
+  Val   (20%): 4291 rows  from 2026-08-24 12:33:19
+
+------------------------------------------------------------
+  intake_test.csv  —  shape (8872, 15)
+------------------------------------------------------------
+  Columns (15): ['visit_id', 'arrival_ts', 'age_years', 'age_months', 'sex', 'pregnant', 'arrival_mode', 'bp_systolic', 'bp_diastolic', 'pulse_bpm', 'temp_c', 'spo2_pct', 'chief_complaint', 'known_conditions', 'current_medications']
+
+  Dtypes:
+    visit_id                       object
+    arrival_ts                     object
+    age_years                      object
+    age_months                     object
+    sex                            object
+    pregnant                       object
+    arrival_mode                   object
+    bp_systolic                    object
+    bp_diastolic                   object
+    pulse_bpm                      object
+    temp_c                         object
+    spo2_pct                       object
+    chief_complaint                object
+    known_conditions               object
+    current_medications            object
+
+  Missing values:
+    visit_id                       NaN=     0  (  0.0%)  empty_str=0
+    arrival_ts                     NaN=     0  (  0.0%)  empty_str=0
+    age_years                      NaN=     0  (  0.0%)  empty_str=0
+    age_months                     NaN=     0  (  0.0%)  empty_str=8562
+    sex                            NaN=     0  (  0.0%)  empty_str=0
+    pregnant                       NaN=     0  (  0.0%)  empty_str=6107
+    arrival_mode                   NaN=     0  (  0.0%)  empty_str=0
+    bp_systolic                    NaN=     0  (  0.0%)  empty_str=1882
+    bp_diastolic                   NaN=     0  (  0.0%)  empty_str=1882
+    pulse_bpm                      NaN=     0  (  0.0%)  empty_str=833
+    temp_c                         NaN=     0  (  0.0%)  empty_str=941
+    spo2_pct                       NaN=     0  (  0.0%)  empty_str=1057
+    chief_complaint                NaN=     0  (  0.0%)  empty_str=37
+    known_conditions               NaN=     0  (  0.0%)  empty_str=3859
+    current_medications            NaN=     0  (  0.0%)  empty_str=2821
+
+  arrival_ts range: 2026-08-30 08:00:26 → 2026-09-09 13:59:09
+  visit_id overlap with train: 0
+
+------------------------------------------------------------
+  arrival_log.csv  —  shape (30327, 6)
+------------------------------------------------------------
+  Columns (6): ['visit_id', 'opd_date', 'token_no', 'arrival_ts', 'consult_minutes', 'fcfs_consult_start_ts']
+
+  Dtypes:
+    visit_id                       object
+    opd_date                       object
+    token_no                       object
+    arrival_ts                     object
+    consult_minutes                object
+    fcfs_consult_start_ts          object
+
+  Missing values:
+    visit_id                       NaN=     0  (  0.0%)  empty_str=0
+    opd_date                       NaN=     0  (  0.0%)  empty_str=0
+    token_no                       NaN=     0  (  0.0%)  empty_str=0
+    arrival_ts                     NaN=     0  (  0.0%)  empty_str=0
+    consult_minutes                NaN=     0  (  0.0%)  empty_str=0
+    fcfs_consult_start_ts          NaN=     0  (  0.0%)  empty_str=0
+
+  OPD date range: 2026-08-03 → 2026-09-09
+  Unique OPD dates: 38
+  Patients/day — min=249  median=846  mean=798.1  max=1165
+  consult_minutes — min=0.30  median=0.70  max=4.40
+  train visits in arrival_log : 21455 / 21455
+  test visits in arrival_log  : 8872 / 8872
+
+------------------------------------------------------------
+  departments.csv  —  shape (13, 2)
+------------------------------------------------------------
+  Columns (2): ['department', 'typical_complaints']
+
+  Dtypes:
+    department                     object
+    typical_complaints             object
+
+  Missing values:
+    department                     NaN=     0  (  0.0%)  empty_str=0
+    typical_complaints             NaN=     0  (  0.0%)  empty_str=0
+
+  Emergency/Casualty
+  General Medicine
+  Paediatrics
+  Obstetrics & Gynaecology
+  General Surgery
+  Orthopaedics
+  ENT
+  Ophthalmology
+  Dermatology
+  Psychiatry
+  Dental
+  Cardiology
+  Pulmonology/Chest & TB
+
+------------------------------------------------------------
+  red_flag_codes.csv  —  shape (30, 2)
+------------------------------------------------------------
+  Columns (2): ['code', 'definition']
+
+  Dtypes:
+    code                           object
+    definition                     object
+
+  Missing values:
+    code                           NaN=     0  (  0.0%)  empty_str=0
+    definition                     NaN=     0  (  0.0%)  empty_str=0
+
+  Total red-flag codes: 30
+  RF_CHEST_PAIN_CARDIAC
+  RF_STROKE_SIGNS
+  RF_RESP_DISTRESS
+  RF_ALTERED_SENSORIUM
+  RF_SEIZURE
+  RF_SEVERE_BLEEDING
+  RF_PREGNANCY_BLEEDING
+  RF_ECLAMPSIA_SIGNS
+  RF_REDUCED_FETAL_MOVEMENT
+  RF_POISONING
+  RF_SNAKEBITE
+  RF_SCORPION_STING
+  RF_SEVERE_DEHYDRATION
+  RF_HIGH_FEVER_INFANT
+  RF_CHILD_DANGER_SIGNS
+  RF_SEPSIS_SIGNS
+  RF_MENINGITIS_SIGNS
+  RF_DENGUE_WARNING
+  RF_SUICIDAL
+  RF_ACUTE_PSYCHOSIS_AGITATION
+  RF_TRAUMA_MAJOR
+  RF_ANAPHYLAXIS
+  RF_DKA_SIGNS
+  RF_HYPOGLYCAEMIA
+  RF_HEAT_STROKE
+  RF_ACUTE_ABDOMEN
+  RF_THUNDERCLAP_HEADACHE
+  RF_TESTICULAR_TORSION
+  RF_EYE_EMERGENCY
+  RF_BURNS_MAJOR
+======================================================================
+  INSPECTION SUMMARY
+======================================================================
+  intake_train rows  :   21455
+  train_labels rows  :   21455
+  intake_test rows   :    8872
+  arrival_log rows   :   30327
+  departments        :      13
+  red_flag_codes     :      30
+
+  ALIGNMENT CHECKS:
+    train == labels row count : True
+    train visit_id == labels  : True
+    test visit_id == sample   : (see sample_submission comparison below)
+
+    sample_submission rows    : 8872
+    test rows match sample    : True
+    test IDs == sample IDs    : True

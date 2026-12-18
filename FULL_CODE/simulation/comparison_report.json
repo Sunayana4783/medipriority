@@ -1,0 +1,218 @@
+{
+  "assumptions": [
+    "A1 two doctors in parallel (problem statement)",
+    "A2 consultation duration = recorded consult_minutes from arrival_log.csv",
+    "A3 consultations are never interrupted; doctors take a new patient only when free",
+    "A4 predicted-ABSTAIN cases: 0.5 min single nurse station, then re-enter the main queue at Level 4 (nurse decision not modelled)",
+    "A5 waiting time = consultation start - arrival; level wait targets are the primer's target time-to-doctor (0/15/60/120/240 min)",
+    "A6 no-shows, referrals, breaks and shift changes are not modelled",
+    "levels source: ground-truth labels on train days, our predictions on test days"
+  ],
+  "level_provenance": {
+    "ground_truth_levels": 21455,
+    "predicted_levels": 8692,
+    "predicted_abstain": 180
+  },
+  "recorded_fcfs": {
+    "overall": {
+      "n": 30327,
+      "unmatched_rows": 0,
+      "mean_wait_minutes": 36.14,
+      "max_wait_minutes": 151.73
+    },
+    "per_level": {
+      "1": {
+        "n": 137,
+        "mean_wait_minutes": 33.6,
+        "max_wait_minutes": 147.97,
+        "share_within_target": 0.0365
+      },
+      "2": {
+        "n": 4616,
+        "mean_wait_minutes": 38.65,
+        "max_wait_minutes": 149.63,
+        "share_within_target": 0.3304
+      },
+      "3": {
+        "n": 4561,
+        "mean_wait_minutes": 34.6,
+        "max_wait_minutes": 151.57,
+        "share_within_target": 0.8215
+      },
+      "4": {
+        "n": 12487,
+        "mean_wait_minutes": 36.02,
+        "max_wait_minutes": 151.65,
+        "share_within_target": 0.9405
+      },
+      "5": {
+        "n": 8526,
+        "mean_wait_minutes": 35.82,
+        "max_wait_minutes": 151.73,
+        "share_within_target": 1.0
+      }
+    }
+  },
+  "simulated_fcfs": {
+    "days": 38,
+    "patients_served": 30327,
+    "mean_wait_minutes": 36.14,
+    "max_wait_minutes": 151.73,
+    "mean_queue_length": 70.85,
+    "max_queue_length": 359,
+    "reassessment_alerts_total": 4782,
+    "urgent_blocked_arrivals_total": 4282,
+    "per_level": {
+      "1": {
+        "n": 137,
+        "mean_wait_minutes": 33.6,
+        "max_wait_minutes": 147.97,
+        "target_minutes": 0,
+        "share_within_target": 0.0365
+      },
+      "2": {
+        "n": 4616,
+        "mean_wait_minutes": 38.65,
+        "max_wait_minutes": 149.63,
+        "target_minutes": 15,
+        "share_within_target": 0.3304
+      },
+      "3": {
+        "n": 4561,
+        "mean_wait_minutes": 34.6,
+        "max_wait_minutes": 151.57,
+        "target_minutes": 60,
+        "share_within_target": 0.8215
+      },
+      "4": {
+        "n": 12487,
+        "mean_wait_minutes": 36.02,
+        "max_wait_minutes": 151.65,
+        "target_minutes": 120,
+        "share_within_target": 0.9403
+      },
+      "5": {
+        "n": 8526,
+        "mean_wait_minutes": 35.82,
+        "max_wait_minutes": 151.73,
+        "target_minutes": 240,
+        "share_within_target": 1.0
+      }
+    }
+  },
+  "simulated_priority": {
+    "days": 38,
+    "patients_served": 30327,
+    "mean_wait_minutes": 36.1,
+    "max_wait_minutes": 367.33,
+    "mean_queue_length": 70.8,
+    "max_queue_length": 369,
+    "reassessment_alerts_total": 1403,
+    "urgent_blocked_arrivals_total": 4295,
+    "per_level": {
+      "1": {
+        "n": 137,
+        "mean_wait_minutes": 0.26,
+        "max_wait_minutes": 1.27,
+        "target_minutes": 0,
+        "share_within_target": 0.0876
+      },
+      "2": {
+        "n": 4616,
+        "mean_wait_minutes": 0.5,
+        "max_wait_minutes": 3.63,
+        "target_minutes": 15,
+        "share_within_target": 1.0
+      },
+      "3": {
+        "n": 4561,
+        "mean_wait_minutes": 0.53,
+        "max_wait_minutes": 24.52,
+        "target_minutes": 60,
+        "share_within_target": 1.0
+      },
+      "4": {
+        "n": 12487,
+        "mean_wait_minutes": 13.42,
+        "max_wait_minutes": 155.92,
+        "target_minutes": 120,
+        "share_within_target": 0.9856
+      },
+      "5": {
+        "n": 8526,
+        "mean_wait_minutes": 108.2,
+        "max_wait_minutes": 367.33,
+        "target_minutes": 240,
+        "share_within_target": 0.8712
+      }
+    }
+  },
+  "deltas": {
+    "overall_mean_wait_delta": -0.04,
+    "per_level": {
+      "1": {
+        "recorded_fcfs_mean": 33.6,
+        "simulated_priority_mean": 0.26,
+        "delta_mean": -33.34,
+        "recorded_within_target": 0.0365,
+        "priority_within_target": 0.0876
+      },
+      "2": {
+        "recorded_fcfs_mean": 38.65,
+        "simulated_priority_mean": 0.5,
+        "delta_mean": -38.15,
+        "recorded_within_target": 0.3304,
+        "priority_within_target": 1.0
+      },
+      "3": {
+        "recorded_fcfs_mean": 34.6,
+        "simulated_priority_mean": 0.53,
+        "delta_mean": -34.07,
+        "recorded_within_target": 0.8215,
+        "priority_within_target": 1.0
+      },
+      "4": {
+        "recorded_fcfs_mean": 36.02,
+        "simulated_priority_mean": 13.42,
+        "delta_mean": -22.6,
+        "recorded_within_target": 0.9405,
+        "priority_within_target": 0.9856
+      },
+      "5": {
+        "recorded_fcfs_mean": 35.82,
+        "simulated_priority_mean": 108.2,
+        "delta_mean": 72.38,
+        "recorded_within_target": 1.0,
+        "priority_within_target": 0.8712
+      }
+    }
+  },
+  "recharts_series": [
+    {
+      "level": "L1",
+      "recordedFcfsMeanWait": 33.6,
+      "priorityMeanWait": 0.26
+    },
+    {
+      "level": "L2",
+      "recordedFcfsMeanWait": 38.65,
+      "priorityMeanWait": 0.5
+    },
+    {
+      "level": "L3",
+      "recordedFcfsMeanWait": 34.6,
+      "priorityMeanWait": 0.53
+    },
+    {
+      "level": "L4",
+      "recordedFcfsMeanWait": 36.02,
+      "priorityMeanWait": 13.42
+    },
+    {
+      "level": "L5",
+      "recordedFcfsMeanWait": 35.82,
+      "priorityMeanWait": 108.2
+    }
+  ],
+  "disclaimer": "Synthetic data; queueing model under documented assumptions. Simulation compares service ORDERING policies under identical recorded arrival and consultation durations; it does not prove real-world clinical benefit."
+}
