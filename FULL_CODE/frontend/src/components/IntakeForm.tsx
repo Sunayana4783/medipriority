@@ -30,7 +30,7 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
       return;
     }
     const rec = new SpeechRecognitionAPI();
-    rec.lang = 'hi-IN';
+    rec.lang = 'en-IN';          // Indian English — recognises Hinglish and English
     rec.interimResults = true;
     rec.continuous = false;
     recognizerRef.current = rec;
