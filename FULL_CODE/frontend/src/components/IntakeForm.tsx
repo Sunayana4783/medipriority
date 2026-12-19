@@ -64,6 +64,62 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
   const numOrNull = (s: string) => s.trim() === '' ? null : Number(s);
   const hasVitals = Object.values(vitals).some(v => v.trim() !== '');
 
+  // Clinical data quality warnings — shown but do NOT block submission
+  function getDataWarnings(): string[] {
+    const w: string[] = [];
+    const age = demo.age_years === '' ? null : Number(demo.age_years);
+    const sbp = vitals.bp_systolic === '' ? null : Number(vitals.bp_systolic);
+    const dbp = vitals.bp_diastolic === '' ? null : Number(vitals.bp_diastolic);
+    const hr  = vitals.pulse_bpm   === '' ? null : Number(vitals.pulse_bpm);
+    const t   = vitals.temp_c      === '' ? null : Number(vitals.temp_c);
+    const sp  = vitals.spo2_pct    === '' ? null : Number(vitals.spo2_pct);
+
+    // Sex + pregnancy mismatch
+    if (demo.sex === 'M' && demo.pregnant === 'Y')
+      w.push('Male patient marked as pregnant — please verify sex and pregnancy status.');
+    if (demo.sex === 'Other' && demo.pregnant === 'Y')
+      w.push('Pregnancy recorded for a patient with sex "Other" — please confirm.');
+
+    // Age + pregnancy
+    if (age !== null && age < 10 && demo.pregnant === 'Y')
+      w.push(`Patient age ${age} years is too young for pregnancy — please verify.`);
+    if (age !== null && age > 60 && demo.pregnant === 'Y')
+      w.push(`Patient age ${age} years — pregnancy at this age is unusual. Please verify.`);
+
+    // Age + infant months conflict
+    const ageMonths = demo.age_months === '' ? null : Number(demo.age_months);
+    if (age !== null && age >= 2 && ageMonths !== null && ageMonths > 0)
+      w.push('Age in months is filled but age in years is ≥ 2 — months field is for infants under 2 years only.');
+
+    // Impossible vitals
+    if (sbp !== null && dbp !== null && sbp > 0 && dbp > 0 && sbp <= dbp)
+      w.push(`Systolic BP (${sbp}) is not greater than diastolic BP (${dbp}) — values may be swapped.`);
+    if (sbp !== null && sbp === 0 && dbp !== null && dbp === 0)
+      w.push('BP recorded as 0/0 — this means "not measured". Leave blank if not measured.');
+    if (hr !== null && (hr < 20 || hr > 300))
+      w.push(`Pulse ${hr} bpm is outside the plausible range (20–300) — please recheck.`);
+    if (t !== null && t > 30 && t < 45 === false && t > 45)
+      w.push(`Temperature ${t} looks very high for °C — if this is °F, the system will convert it automatically.`);
+    if (t !== null && t < 30 && t > 0)
+      w.push(`Temperature ${t}°C is very low — please verify the entry.`);
+    if (sp !== null && (sp < 50 || sp > 100))
+      w.push(`SpO2 ${sp}% is outside the valid range (50–100%) — please recheck.`);
+    if (sbp !== null && sbp > 300)
+      w.push(`Systolic BP ${sbp} mmHg is unusually high — please verify.`);
+    if (dbp !== null && dbp > 200)
+      w.push(`Diastolic BP ${dbp} mmHg is unusually high — please verify.`);
+
+    // Age range
+    if (age !== null && age > 120)
+      w.push(`Age ${age} years exceeds the plausible maximum — please verify.`);
+    if (age !== null && age < 0)
+      w.push('Age cannot be negative — please verify.');
+
+    return w;
+  }
+
+  const dataWarnings = getDataWarnings();
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setError('');
@@ -99,6 +155,17 @@ export default function IntakeForm({ onSubmitted }: { onSubmitted: (r: IntakeRes
       {error && (
         <div className="alert alert-critical">
           <span>{error}</span>
+        </div>
+      )}
+
+      {dataWarnings.length > 0 && (
+        <div className="alert alert-warning" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
+          <strong style={{ fontFamily: 'var(--font-ui)', fontSize: '0.85rem' }}>
+            Data quality warnings — submission not blocked, but please review:
+          </strong>
+          <ul style={{ margin: '4px 0 0 16px', padding: 0, fontSize: '0.82rem', fontFamily: 'var(--font-ui)' }}>
+            {dataWarnings.map((w, i) => <li key={i}>{w}</li>)}
+          </ul>
         </div>
       )}
 
