@@ -202,8 +202,11 @@ def intake(req: IntakeRequest, session: Session = Depends(get_db)):
             req.vitals.temp_c, req.vitals.spo2_pct)):
         missing.append("vitals (none recorded)")
 
-    recommendation = predict_visit(session, visit_id)
-
+    try:
+        recommendation = predict_visit(session, visit_id)
+    except Exception as exc:
+        import traceback
+        raise HTTPException(status_code=500, detail=f"Prediction error: {str(exc)}\n{traceback.format_exc()}")
     enqueue_visit(
         session,
         visit_id=visit_id,
