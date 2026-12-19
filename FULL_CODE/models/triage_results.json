@@ -1,0 +1,17 @@
+{
+  "best_model": "RandomForest",
+  "results": {
+    "LogisticRegression": {
+      "safety_score": -0.06883425852498015,
+      "emergency_recall": 0.6341463414634146,
+      "exact_accuracy": 0.3564497041420118,
+      "composite": 0.08552871317769484
+    },
+    "RandomForest": {
+      "safety_score": 0.629817605075337,
+      "emergency_recall": 0.7926829268292683,
+      "exact_accuracy": 0.8191715976331361,
+      "composite": 0.5364271484110559
+    }
+  }
+}

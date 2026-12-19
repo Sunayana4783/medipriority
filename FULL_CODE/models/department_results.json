@@ -1,0 +1,25 @@
+{
+  "best_model": "RandomForest",
+  "results": {
+    "LogisticRegression": {
+      "accuracy": 0.7104434213714562
+    },
+    "RandomForest": {
+      "accuracy": 0.8383813908408044
+    }
+  },
+  "departments": [
+    "Cardiology",
+    "Dental",
+    "Dermatology",
+    "ENT",
+    "General Medicine",
+    "General Surgery",
+    "Obstetrics & Gynaecology",
+    "Ophthalmology",
+    "Orthopaedics",
+    "Paediatrics",
+    "Psychiatry",
+    "Pulmonology/Chest & TB"
+  ]
+}

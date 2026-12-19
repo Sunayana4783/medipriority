@@ -1,7 +1,7 @@
 # ── Organizer datasets (must NOT be committed) ────────────────────────────────
 data/
 # Models are large – exclude from git but keep in ZIP
-FULL_CODE/models/
+# FULL_CODE/models/   ← re-enabled so Render can use them
 
 # ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
